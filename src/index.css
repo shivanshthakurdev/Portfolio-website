@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #080A09;
+  --color-surface: #111412;
+  --color-card: #141716;
+  --color-ink: #F5F4F0;
+  --color-muted: #A3A7A4;
+  --color-mint: #79DCC1;
+  --color-mint-soft: rgba(121, 220, 193, 0.14);
+  --color-hairline: rgba(255, 255, 255, 0.09);
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080A09;
+    color: #F5F4F0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #080A09;
+    color: #F5F4F0;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(121, 220, 193, 0.25);
+    color: #F5F4F0;
+  }
+}
+
+/* Gentle radial hero atmosphere without visual noise */
+.hero-atmosphere {
+  background:
+    radial-gradient(640px circle at 18% 18%, rgba(121, 220, 193, 0.08), transparent 62%),
+    radial-gradient(520px circle at 84% 36%, rgba(121, 220, 193, 0.05), transparent 60%);
+}
+
+/* Subtle section divider rule */
+.section-rule {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080A09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(121, 220, 193, 0.45);
+}
+
+@keyframes caret-blink {
+  0%, 48% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .terminal-caret {
+    animation: none;
+    opacity: 1;
+  }
+}

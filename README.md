@@ -1,11 +1,32 @@
-<div align="center">
+# Shivansh — Personal Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal portfolio for Shivansh, an Automation Engineer, Web Developer, and AI Solutions Builder.
 
-  <h1>Built with AI Studio</h2>
+## Local Development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Production Build
 
-</div>
+```bash
+npm run build
+npm run preview
+```
+
+## Deploying to Vercel
+
+This project is configured with `vercel.json` for zero-config static Vite deployment:
+
+1. Push this repository to GitHub.
+2. Import the repository in Vercel.
+3. Vercel automatically detects **Vite**, runs `npm run build`, and serves `dist/`.
+4. No environment variables are required for deployment.
+
+## Editing Content
+
+- Personal links, WhatsApp number, Gmail, profile photo, resume PDF, education, and certifications: `src/data/portfolioConfig.ts`
+- Projects and case studies: `src/data/projects.ts`
+- Services, skills, process timeline, and terminal lines: `src/data/content.ts`
